@@ -1,6 +1,7 @@
-# SAFNO
+# HARPEM: Harmonic Prediction with Exponential Memory for Day-Ahead Cloud Workload Forecasting
 
-PyTorch reference implementation of SAFNO for day-ahead cloud workload forecasting.
+Use `from safno import HARPEM` to instantiate the model described in the paper. The original implementation name, `SAFNO`, remains valid in existing scripts, configuration files and checkpoints. Both names refer to the same PyTorch class. The command-line interface and the `build` factory are unchanged.
+
 A five-day window is mapped to one day of predictions. A five-tap spectral filter and a low-rank frequency map model recurring load. A boundary head uses recent residuals to adjust the start of the forecast. Horizon-dependent shrinkage and channel-level gates act on the combined signal.
 
 The full model has **24,616 trainable parameters** for either sampling interval. A batch of standardized series has shape `[batch, 5H, channels]` and its forecast has shape `[batch, H, channels]`. Use `H=144` for ten-minute observations or `H=288` for five-minute observations. Each trace has its own fitted model.
@@ -57,9 +58,9 @@ This command writes JSON scores to standard output. MSE and MAE use the training
 ## Models and ablations
 
 ```python
-from safno import build
+from safno import HARPEM
 
-model = build(h=144)
+model = HARPEM(h=144)
 model.eval()
 # x is an externally standardized float32 tensor of shape [B, 720, C].
 # Use torch.inference_mode() around model(x) to enable the inference cache.
